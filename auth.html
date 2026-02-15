@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Saylani Mass IT Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <!-- Left Side: Branding -->
+        <div class="auth-left">
+            <div class="mb-4">
+                <img src="https://i.pinimg.com/1200x/9c/9a/ef/9c9aefcf49d7f51f9be204b650e7362e.jpg" alt="Saylani Logo"
+                    style="height: 100px; width: auto;">
+            </div>
+            <h1 class="display-4 fw-bold text-black mb-3">Saylani Mass IT Hub</h1>
+            <p class="lead text-muted">Manage reports, complaints, & events in one place.</p>
+
+            <!-- Abstract Shapes (CSS Only) -->
+            <div
+                style="position: absolute; bottom: 0; left: 0; width: 100%; height: 30%; background: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 320\'><path fill=\'%2366b032\' fill-opacity=\'0.1\' d=\'M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,224C840,245,960,267,1080,261.3C1200,256,1320,224,1380,208L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z\'></path></svg>') no-repeat bottom; background-size: cover;">
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="auth-right">
+            <div class="auth-box">
+                <h3 class="mb-1 fw-bold">Login</h3>
+                <p class="text-muted mb-4">Welcome back! Please login to your account.</p>
+
+                <!-- Toggle (Mock) -->
+                <div class="d-flex bg-light p-1 rounded mb-4">
+                    <button class="btn btn-sm btn-white w-50 shadow-sm fw-bold">Student</button>
+                    <button class="btn btn-sm btn-light w-50 text-muted"
+                        onclick="window.location.href='admin.html'">Admin</button>
+                </div>
+
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="student@saylani.com"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4 small">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember">
+                            <label class="form-check-label text-muted" for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="text-saylani-blue text-decoration-none">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-saylani-blue w-100 py-2 mb-3">Log in</button>
+                </form>
+
+                <div class="text-center small text-muted">
+                    <span class="text-muted">Don't have an account? </span> <a href="#" onclick="toggleSignup()"
+                        class="text-saylani-green fw-bold text-decoration-none">Sign Up</a>
+                </div>
+
+                <!-- Signup Form (Hidden initially) -->
+                <form id="signupForm" class="d-none mt-4">
+                    <h3 class="mb-1 fw-bold">Sign Up</h3>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Full Name</label>
+                        <input type="text" class="form-control" id="signupName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Email</label>
+                        <input type="email" class="form-control" id="signupEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Password</label>
+                        <input type="password" class="form-control" id="signupPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-saylani-green w-100 py-2">Create Account</button>
+                    <div class="text-center small text-muted mt-3">
+                        <a href="#" onclick="toggleSignup()" class="text-saylani-blue fw-bold text-decoration-none">Back
+                            to Login</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- App Scripts -->
+    <script src="js/auth.js"></script>
+
+    <script>
+        function toggleSignup() {
+            const loginForm = document.getElementById('loginForm').parentElement.querySelector('#loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const header = document.querySelector('.auth-box > h3:first-of-type');
+            const sub = document.querySelector('.auth-box > p:first-of-type');
+            const toggleBtn = doubleCheck = document.querySelector('.d-flex.bg-light'); // Hide toggle in signup
+
+            if (signupForm.classList.contains('d-none')) {
+                // Show Signup
+                loginForm.classList.add('d-none');
+                signupForm.classList.remove('d-none');
+                header.classList.add('d-none'); // Hide original header to use form header
+                sub.classList.add('d-none');
+                toggleBtn.classList.add('d-none');
+                document.querySelector('.auth-box > .text-center').classList.add('d-none'); // Hide bottom text
+            } else {
+                // Show Login
+                loginForm.classList.remove('d-none');
+                signupForm.classList.add('d-none');
+                header.classList.remove('d-none');
+                sub.classList.remove('d-none');
+                toggleBtn.classList.remove('d-none');
+                document.querySelector('.auth-box > .text-center').classList.remove('d-none');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,306 @@
+:root {
+    --saylani-green: #66b032;
+    --saylani-blue: #0057a8;
+    --saylani-dark-green: #4a8a2a;
+    --saylani-dark-blue: #004485;
+    --bg-light: #f4f7fa;
+    --text-muted: #6c757d;
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 260px;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    /* Poppins looks closer to design */
+    background-color: var(--bg-light);
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-saylani-green {
+    background-color: var(--saylani-green);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: all 0.3s;
+}
+
+.btn-saylani-green:hover {
+    background-color: var(--saylani-dark-green);
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.btn-saylani-blue {
+    background-color: var(--saylani-blue);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: all 0.3s;
+}
+
+.btn-saylani-blue:hover {
+    background-color: var(--saylani-dark-blue);
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+/* Modern Cards */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    background: white;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+/*.card:hover {
+    transform: translateY(-5px);
+}*/
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background-color: #fcfcfc;
+    padding: 12px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(102, 176, 50, 0.1);
+    border-color: var(--saylani-green);
+}
+
+/* Auth Page Split Layout */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-left {
+    flex: 1;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+        url('https://summer.harvard.edu/wp-content/uploads/sites/7/2022/06/how-to-study-like-a-harvard-student.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Horizontally center flex items */
+    text-align: center;
+    /* Center text */
+    padding: 50px;
+    color: #000000 !important;
+    /* Force black text */
+}
+
+.auth-left h1,
+.auth-left p {
+    color: #000000 !important;
+}
+
+.auth-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+}
+
+/* Sidebar Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+    z-index: 100;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+}
+
+.sidebar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+    /* Changed to Black */
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-link {
+    color: #666;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.nav-link i {
+    width: 20px;
+}
+
+.nav-link:hover {
+    background-color: #f0fdf4;
+    color: var(--saylani-green);
+}
+
+.nav-link.active {
+    background-color: var(--saylani-green);
+    color: white;
+    box-shadow: 0 4px 10px rgba(102, 176, 50, 0.3);
+}
+
+/* Badges */
+.badge-soft-warning {
+    background-color: #fff8e1;
+    color: #ffc107;
+}
+
+.badge-soft-success {
+    background-color: #e8f5e9;
+    color: #4caf50;
+}
+
+.badge-soft-danger {
+    background-color: #ffebee;
+    color: #ef5350;
+}
+
+.badge-soft-primary {
+    background-color: #e3f2fd;
+    color: #2196f3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auth-left {
+        /* display: none; Removed to show image on mobile */
+        height: 200px;
+        padding: 20px;
+        flex: none;
+    }
+
+    .auth-left h1,
+    .auth-left p,
+    .auth-left img {
+        display: none;
+        /* Hide text/logo on mobile, keep bg image */
+    }
+
+    .sidebar {
+        z-index: 1050;
+        /* Bootstrap modal z-index is 1050, make sure sidebar is high */
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+        /* Reduced padding on mobile */
+    }
+
+    /* Auth Page Responsiveness */
+    .auth-box {
+        padding: 20px;
+        /* Reduced padding */
+    }
+
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .auth-right {
+        padding: 20px 0;
+        align-items: flex-start;
+        /* Align top on mobile */
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
